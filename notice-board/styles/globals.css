@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background-color: #EEF1F6;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Signature element: a small pushpin on each card, evoking a physical
+   corkboard notice. Rotated slightly per-card for a hand-pinned feel. */
+.pushpin {
+  position: absolute;
+  top: -10px;
+  left: 22px;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #f2c14e, #b7862c 70%);
+  box-shadow: 0 3px 4px rgba(30, 42, 74, 0.35);
+  z-index: 10;
+}
+
+.pushpin.urgent {
+  background: radial-gradient(circle at 35% 30%, #ef6a5f, #b3261e 70%);
+}
+
+.notice-card {
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.notice-card:hover {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: 0 12px 24px -8px rgba(30, 42, 74, 0.25);
+}
+
+.masthead-rule {
+  background-image: repeating-linear-gradient(
+    to right,
+    #1e2a4a 0,
+    #1e2a4a 6px,
+    transparent 6px,
+    transparent 10px
+  );
+  height: 2px;
+}

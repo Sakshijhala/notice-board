@@ -1,0 +1,42 @@
+// Prisma schema for the Reno Notice Board assignment.
+// Database: MySQL (TiDB Cloud / PlanetScale-compatible / any hosted MySQL).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// NOTE on ordering: MySQL ENUM columns sort by their *declaration order*,
+// not alphabetically. Declaring URGENT before NORMAL means
+// `ORDER BY priority ASC` puts every Urgent notice above every Normal
+// notice at the database level -- exactly what Prisma's orderBy uses
+// under the hood. This is what satisfies the "sort in the DB query, not
+// in the browser" requirement.
+enum Priority {
+  URGENT
+  NORMAL
+}
+
+enum Category {
+  EXAM
+  EVENT
+  GENERAL
+}
+
+model Notice {
+  id          Int      @id @default(autoincrement())
+  title       String   @db.VarChar(200)
+  body        String   @db.Text
+  category    Category @default(GENERAL)
+  priority    Priority @default(NORMAL)
+  publishDate DateTime
+  image       String?  @db.LongText // optional base64 data URL (bonus feature)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([priority, publishDate])
+}
